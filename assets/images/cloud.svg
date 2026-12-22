@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210">
+<defs>
+<linearGradient id="body" x1="0" y1=".1" x2=".93" y2=".74">
+<stop stop-color="#cbfbff"/><stop offset=".23" stop-color="#509dff"/><stop offset=".53" stop-color="#2549db"/><stop offset=".8" stop-color="#5033e3"/><stop offset="1" stop-color="#ad6bff"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#64faff"/><stop offset=".24" stop-color="white"/><stop offset=".56" stop-color="#5898ff"/><stop offset=".86" stop-color="#ebcaff"/><stop offset="1" stop-color="#b683ff"/></linearGradient>
+<linearGradient id="shine" x2=".25" y2="1"><stop stop-color="white" stop-opacity=".82"/><stop offset=".42" stop-color="#a6ffff" stop-opacity=".05"/><stop offset=".79" stop-color="#070070" stop-opacity=".38"/><stop offset="1" stop-color="#aacaff" stop-opacity=".58"/></linearGradient>
+<radialGradient id="face" cx=".54" cy=".66" r=".65"><stop stop-color="#1429ac"/><stop offset=".53" stop-color="#3d61fa"/><stop offset=".84" stop-color="#89bcff"/><stop offset="1" stop-color="white"/></radialGradient>
+<filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="c" d="M76 177a51 51 0 0 1 -5 -102C86 1 189 3 204 78a50 50 0 0 1 -1 99Z"/>
+<path id="up" d="M140 139V82m-27 27 27-27 27 27"/>
+</defs>
+<use href="#c" y="7" fill="#424aff" stroke="#686aff" stroke-width="10" filter="url(#blur)"/>
+<use href="#c" y="8" fill="url(#body)" stroke="url(#rim)" stroke-width="2"/>
+<use href="#c" fill="url(#body)" stroke="url(#rim)" stroke-width="3"/>
+<use href="#c" fill="url(#face)" transform="translate(10 7) scale(.93 .92)" opacity=".54"/>
+<use href="#c" fill="url(#shine)" stroke="url(#rim)" transform="translate(6 4) scale(.96 .955)"/>
+<path d="M33 126Q34 88 76 82Q90 17 150 30Q101 33 84 91Q45 92 33 126" fill="white" opacity=".65" filter="url(#blur)"/>
+<g stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="14"><use href="#up" stroke="#85eaff" filter="url(#blur)"/><use href="#up" stroke="#1632c1" y="4"/><use href="#up" stroke="white"/></g></svg>

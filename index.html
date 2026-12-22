@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDive Downloader — Telegram to Google Drive</title>
+<meta name="description" content="Move files from a private Telegram bot to your personal Google Drive with GDive Downloader. Explore the workflow, OAuth permissions and privacy policy.">
+<meta property="og:site_name" content="GDive Downloader">
+<meta property="og:image:alt" content="GDive Downloader transfers files from Telegram to a personal Google Drive.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GDive Downloader — Telegram to Google Drive">
+<meta property="og:description" content="Move files from a private Telegram bot to your personal Google Drive with GDive Downloader. Explore the workflow, OAuth permissions and privacy policy.">
+<meta property="og:image" content="https://teltodrive.cv/assets/images/social.jpg">
+<meta property="og:url" content="https://teltodrive.cv/">
+<meta name="theme-color" content="#050817">
+<link rel="canonical" href="https://teltodrive.cv/">
+<link rel="icon" href="./assets/images/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/inter.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/style.css">
+<script defer src="./assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="./assets/images/logo.svg" width="37" height="37" alt="">GDive Downloader</a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+<nav id="nav" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="./#how-it-works">How It Works</a><a href="./#architecture">Architecture</a><a href="./privacy-policy/">Privacy Policy</a><a href="./terms/">Terms of Service</a></nav>
+<button class="motion" hidden aria-label="Pause animations"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="intro"><div class="badge"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>GDive Downloader</div>
+<h1>Your Files.<br><span>One Seamless Journey.</span></h1>
+<p>A smarter way to transfer files from Telegram to your personal Google Drive.</p>
+<div class="actions"><a class="button primary" href="#how-it-works">Discover How It Works <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="button" href="#privacy"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6ZM8.5 12l2.5 2.5 5-5"/></svg> Privacy &amp; Security</a></div></div>
+<div class="scene" role="img" aria-label="Files travel from Telegram through GDive Downloader to Google Drive">
+<div class="waves"></div><div class="stars"></div>
+<div class="flow">
+<div class="node"><div class="glass"><img src="assets/images/telegram.svg" alt=""></div>Telegram</div>
+<div class="trail left"><i></i><i></i><b><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2Zm8 0v6h5m-10 5h6m-6 4h5"/></svg></b></div>
+<div class="node center"><div class="orbit"></div><img src="assets/images/cloud.svg" alt="">GDive Downloader</div>
+<div class="trail right"><i></i><i></i><b><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2Zm8 0v6h5m-10 5h6m-6 4h5"/></svg></b></div>
+<div class="node end"><div class="glass"><img src="assets/images/drive.svg" alt=""></div>Google Drive</div>
+</div></div></section>
+<section id="how-it-works" class="wrap block"><div class="kicker">Workflow</div><h2>How It Works</h2><div class="cards"><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM11 13 22 2"/></svg></div><span>01</span><h3>Send</h3><p>Send a file to your personal Telegram bot.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6m6 5a9 9 0 0 1-15 6l-3-3m0 6v-6h6"/></svg></div><span>02</span><h3>Transfer</h3><p>GDive Downloader retrieves the file through Telegram MTProto.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12.4 1A4.6 4.6 0 0 1 18 18h-1m-5 3V11m-4 4 4-4 4 4"/></svg></div><span>03</span><h3>Store</h3><p>The Google Drive API uploads the file to your authorized account.</p></article></div></section>
+<section id="architecture" class="wrap block">
+<div class="kicker">Under the hood</div><h2>Architecture Overview</h2>
+<p class="lead">GDive Downloader runs on a serverless architecture without a dedicated VPS. Select a component to explore its role.</p>
+<div class="diagram reveal">
+<div class="pipeline"><a class="part telegram" href="#tech-telegram"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM11 13 22 2"/></svg></div><strong>Telegram MTProto</strong><small>File retrieval</small></a><div class="wire"></div><a class="part workers" href="#tech-workers"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></div><strong>Cloudflare Workers</strong><small>Processing</small></a><div class="wire"></div><a class="part drive" href="#tech-drive"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12.4 1A4.6 4.6 0 0 1 18 18h-1m-5 3V11m-4 4 4-4 4 4"/></svg></div><strong>Google Drive API</strong><small>File upload</small></a></div>
+<div class="support"><a class="part durable" href="#tech-durable"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.3"/></svg></div><strong>Cloudflare Durable Objects</strong><small>Task coordination</small></a><a class="part d1" href="#tech-d1"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg></div><strong>Cloudflare D1</strong><small>Persistent records</small></a></div>
+<div class="specs"><span>Development build <b>1.2.0-rc.1</b></span><span>Concurrent transfers <b>3</b></span></div>
+</div></section>
+<section class="wrap block"><div class="kicker">Personal automation</div><h2>Key Features</h2><div class="cards"><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><h3>Parallel transfers</h3><p>Move up to three files at once in the current development build.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></div><h3>Automatic uploads</h3><p>Send a file in Telegram to start its journey to Drive.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12.4 1A4.6 4.6 0 0 1 18 18h-1m-5 3V11m-4 4 4-4 4 4"/></svg></div><h3>Your own Drive</h3><p>Find the uploaded file in the Google account you authorized.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 21v-1a8 6 0 0 1 16 0v1M12 3a4 4 0 1 0 .01 0"/></svg></div><h3>Personal use</h3><p>The private bot serves its owner’s account, without a public sharing portal.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m5 5 16 6-7 3-3 7zM2 11H1m10-9V1M4 4 2 2"/></svg></div><h3>Fewer steps</h3><p>Skip downloading the file to your device and uploading it again.</p></article><article class="card reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6ZM8.5 12l2.5 2.5 5-5"/></svg></div><h3>Permission controls</h3><p>Review access through Google OAuth 2.0 and revoke it in your Google Account.</p></article></div></section>
+<section id="privacy" class="wrap panel reveal"><div class="tile"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></div><h2>Privacy &amp; Security</h2><p>You control Drive access through Google OAuth 2.0. GDive Downloader stores account information, settings and transfer records in Cloudflare D1. Review how the service uses your data and how to revoke access.</p><a class="button" href="./privacy-policy/">Read the Privacy Policy <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<section class="wrap block stack" id="technology"><div class="kicker">Component guide</div><h2>Technology Stack</h2><details id="tech-telegram"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM11 13 22 2"/></svg>Telegram MTProto<span>File retrieval</span></summary><p>GDive Downloader uses Telegram’s MTProto protocol to communicate with Telegram and retrieve the file selected in the private chat.</p></details><details id="tech-workers"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Cloudflare Workers<span>Processing</span></summary><p>Workers run the application logic that connects Telegram retrieval to Google Drive uploads. The public website deploys separately.</p></details><details id="tech-drive"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12.4 1A4.6 4.6 0 0 1 18 18h-1m-5 3V11m-4 4 4-4 4 4"/></svg>Google Drive API<span>File upload</span></summary><p>After the owner grants access with Google OAuth 2.0, GDive Downloader uses the Drive API to upload the file to the authorized account.</p></details><details id="tech-durable"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.3"/></svg>Cloudflare Durable Objects<span>Task coordination</span></summary><p>Durable Objects track task state and coordinate concurrent transfers. The current development build supports up to three transfers at once.</p></details><details id="tech-d1"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg>Cloudflare D1<span>Persistent records</span></summary><p>D1 stores structured account information, settings and transfer records. These records are distinct from the files uploaded to Drive.</p></details><details id="tech-pages"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 5h18v15H3zM3 10h18M6 7.5h.1M9 7.5h.1"/></svg>GitHub Pages<span>Website hosting</span></summary><p>GitHub Pages serves this website and its documentation independently of the transfer system. Deploying these pages does not update the application.</p></details></section></main>
+<footer><div class="wrap"><div class="bottom"><a class="brand" href="./"><img src="./assets/images/logo.svg" width="37" height="37" alt="">GDive Downloader</a><div><a href="./privacy-policy/">Privacy Policy</a><a href="./terms/">Terms of Service</a></div></div>
+<p>Personal file transfers from Telegram to Google Drive.</p>
+<div class="bottom small"><span>© 2026 GDive Downloader. All rights reserved.</span><span>Contact · <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a></span></div></div></footer>
+</body></html>

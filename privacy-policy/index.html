@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — GDive Downloader</title>
+<meta name="description" content="How GDive Downloader handles files sent through Telegram and uses Google authorization to upload them to the owner’s Drive.">
+<meta property="og:site_name" content="GDive Downloader">
+<meta property="og:image:alt" content="GDive Downloader transfers files from Telegram to a personal Google Drive.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — GDive Downloader">
+<meta property="og:description" content="How GDive Downloader handles files sent through Telegram and uses Google authorization to upload them to the owner’s Drive.">
+<meta property="og:image" content="https://teltodrive.cv/assets/images/social.jpg">
+<meta property="og:url" content="https://teltodrive.cv/privacy-policy/">
+<meta name="theme-color" content="#050817">
+<link rel="canonical" href="https://teltodrive.cv/privacy-policy/">
+<link rel="icon" href="../assets/images/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="../assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../"><img src="../assets/images/logo.svg" width="37" height="37" alt="">GDive Downloader</a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+<nav id="nav" aria-label="Main"><a href="../">Home</a><a href="../#how-it-works">How It Works</a><a href="../#architecture">Architecture</a><a href="../privacy-policy/" aria-current="page">Privacy Policy</a><a href="../terms/">Terms of Service</a></nav>
+<button class="motion" hidden aria-label="Pause animations"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+</div></header>
+<main id="main"><div class="legal"><div class="wrap">
+<div class="block"><div class="kicker">GDive Downloader</div><h1>Privacy Policy</h1><p>How GDive Downloader handles files sent through Telegram and uses Google authorization to upload them to the owner’s Drive.</p></div>
+<div class="columns"><aside class="contents"><strong>On this page</strong><a href="#section-1">Scope</a>
+<a href="#section-2">Telegram retrieval</a>
+<a href="#section-3">Processing and buffering</a>
+<a href="#section-4">Google Drive access</a>
+<a href="#section-5">OAuth credentials</a>
+<a href="#section-6">Account and transfer data</a>
+<a href="#section-7">Website and logs</a>
+<a href="#section-8">Retention</a>
+<a href="#section-9">Deletion and revocation</a>
+<a href="#section-10">Security practices</a>
+<a href="#section-11">Third-party services</a>
+<a href="#section-12">Google API user data</a>
+<a href="#section-13">Contact</a>
+</aside><article><section id="section-1"><h2>Scope</h2><p>GDive Downloader is a personal automation project. It transfers files from the owner’s private Telegram bot to the owner’s Google Drive. This policy covers the application and this informational website.</p></section>
+<section id="section-2"><h2>Telegram retrieval</h2><p>The bot receives Telegram updates and checks the sender against a list of authorized users. GDive Downloader uses Telegram MTProto to look up the source message and retrieve file data. Message identifiers, file references and an authenticated Telegram session help locate the requested file.</p></section>
+<section id="section-3"><h2>Processing and buffering</h2><p>Cloudflare Workers process requests. Durable Objects coordinate tasks and schedule work in batches. The application temporarily buffers file chunks in memory before sending them to Google Drive through resumable uploads. It records transfer progress so interrupted uploads can resume. The owner can also send a download link instead of a Telegram file. Depending on the chosen destination, the application may send the file to Drive, to the owner’s Telegram Saved Messages, or to temporary Cloudflare R2 storage with a signed download link.</p></section>
+<section id="section-4"><h2>Google Drive access</h2><p>The owner grants access through Google OAuth 2.0. The application requests the <code>drive.file</code> scope to work with files created by or shared with the application. It uses the Google Drive API to upload files and provide links to completed uploads. The owner can also request a rename or explicitly confirm permanent deletion of an uploaded file through the bot. This website does not initiate authorization.</p></section>
+<section id="section-5"><h2>OAuth credentials</h2><p>The application stores encrypted Google access and refresh tokens in Cloudflare D1 with account settings and access token expiry information. It uses refresh tokens to renew access when needed. A separate, single-use authorization check stores a hash of the OAuth state with a ten-minute validity period. Expiry of that check does not delete the account credentials.</p></section>
+<section id="section-6"><h2>Account and transfer data</h2><p>D1 stores account and folder settings, Telegram session information and transfer records. Records include user, chat and message identifiers, filenames, sizes, media types, Telegram file references, progress, retry counts, timestamps and errors. They can include a resumable upload URL, Drive file ID and link. The application uses these fields to prevent duplicate work, resume uploads, show progress and handle file actions. Google Drive stores uploaded files. Telegram manages its own copies of messages and files.</p></section>
+<section id="section-7"><h2>Website and logs</h2><p>GitHub Pages hosts this public website separately from the transfer application. A visit sends web request information, such as an IP address and browser headers, to the hosting service. The website itself has no file upload form.</p><p>The application writes diagnostic messages to Cloudflare Workers Logs. These can include job identifiers, the destination and status of a transfer, timing, file size and progress, attempt counts, error categories and, for some Telegram connection failures, error messages and data center numbers. Automatic invocation logs are turned off. Cloudflare keeps Workers Logs for 3 days on its Free plan and 7 days on its Paid plan. The application also stores a history of job status changes in D1, which the owner can view in a protected admin dashboard.</p></section>
+<section id="section-8"><h2>Retention</h2><ul><li><strong>Account and authentication data</strong> (encrypted Google tokens, folder settings and Telegram session keys) is kept until it is replaced or the owner deletes it.</li><li><strong>Transfer records and status history</strong> are kept until the owner deletes them. There is no automatic expiry.</li><li><strong>Google sign-in checks</strong> are valid for ten minutes.</li><li><strong>Temporary download files</strong> in R2 expire after 2 hours by default (configurable up to 24 hours). Physical removal can take longer if cleanup is delayed or fails.</li><li><strong>Diagnostic logs</strong> are kept for 3 or 7 days, depending on the Cloudflare plan.</li><li><strong>Database recovery history</strong> maintained by Cloudflare can retain deleted data for up to 30 days.</li></ul><p>Files in Google Drive and messages in Telegram remain until removed there.</p></section>
+<section id="section-9"><h2>Deletion and revocation</h2><p>The owner can remove messages in Telegram and files in Drive independently. To withdraw Google authorization, open <a href="https://myaccount.google.com/connections">Google Account connections</a>, select the application and remove its access. Revocation does not erase existing uploads or automatically remove stored account records.</p><p>To request deletion of stored account records and credentials, email <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a> with the subject “Data deletion request” and your Telegram user ID. We may ask you to confirm the request from the authorized Telegram account. Verified requests are completed manually within 30 days. Copies in Cloudflare’s database recovery history expire within a further 30 days. Do not send passwords or tokens.</p></section>
+<section id="section-10"><h2>Security practices</h2><p>Before writing them to D1, the application encrypts Google OAuth access and refresh tokens and Telegram MTProto authentication keys and server salts with AES-256-GCM. This describes specific stored secrets. It does not extend to all transfer metadata or guarantee the security of the entire service.</p></section>
+<section id="section-11"><h2>Third-party services</h2><p>Cloudflare provides Workers, Durable Objects and D1 for the application. GitHub Pages hosts this website. Telegram handles messages and file retrieval. Google handles authorization and Drive storage. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>, the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>, the <a href="https://telegram.org/privacy">Telegram Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p></section>
+<section id="section-12"><h2>Google API user data</h2><p>The <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> includes Limited Use requirements. GDive Downloader uses Google data to authorize transfers, upload files, report results and carry out the owner’s file-management requests. Limited Use restricts how Google data may be used and transferred, limits human access and prohibits its use for advertising.</p><p>The application’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p><p>The application requests only the <code>drive.file</code> scope. Google data is not sold, used for advertising or credit decisions, or used to train AI models. It is transferred only as needed to provide the features described here, to comply with law or to protect security. The operator manages the Cloudflare deployment and its encryption key, so has technical access to stored data. People do not read Google user data unless the user gives explicit consent for specific data, or access is necessary for security or legal compliance.</p></section>
+<section id="section-13"><h2>Contact</h2><p>For privacy questions or deletion requests, contact the GDive Downloader owner. Do not send passwords, tokens or private files.</p><p>Email: <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a></p></section>
+</article></div></div></div></main>
+<footer><div class="wrap"><div class="bottom"><a class="brand" href="../"><img src="../assets/images/logo.svg" width="37" height="37" alt="">GDive Downloader</a><div><a href="../privacy-policy/" aria-current="page">Privacy Policy</a><a href="../terms/">Terms of Service</a></div></div>
+<p>Personal file transfers from Telegram to Google Drive.</p>
+<div class="bottom small"><span>© 2026 GDive Downloader. All rights reserved.</span><span>Contact · <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a></span></div></div></footer>
+</body></html>
