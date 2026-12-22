@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.dev.vars*
+.wrangler/
+node_modules/
+.vscode/
+.idea/
