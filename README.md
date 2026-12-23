@@ -1,10 +1,10 @@
-# GDive Downloader
+# GDrive Downloader
 
-Static public website and documentation for [GDive Downloader](https://teltodrive.cv/). HTML, CSS and vanilla JavaScript. No package install, application credentials, build tool or server-side functions required.
+Static public website and documentation for [GDrive Downloader](https://teltodrive.cv/). HTML, CSS and vanilla JavaScript. No package install, application credentials, build tool or server-side functions required.
 
 ## Release status
 
-**NOT PRODUCTION-READY.** The backend source includes migration 0004 and a daily transfer-history job. Deployment has not been verified. The static website cannot run this cleanup. Review the OAuth consent screen separately from this public branding change. The public name is **GDive Downloader** and the domain remains `teltodrive.cv`.
+**NOT PRODUCTION-READY.** The backend source includes migration 0004 and a daily transfer-history job. Deployment has not been verified. The static website cannot run this cleanup. Review the OAuth consent screen separately from this public branding change. The public name is **GDrive Downloader** and the domain remains `teltodrive.cv`.
 
 ## Project boundary
 
