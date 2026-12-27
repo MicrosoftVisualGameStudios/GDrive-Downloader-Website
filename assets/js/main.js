@@ -14,7 +14,7 @@ document.addEventListener('keydown', event => {
   }
 })
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) toggleMenu(false)
+  if (!menu.contains(event.target) && !event.target.closest('nav summary')) toggleMenu(false)
 })
 document.addEventListener('focusin', event => {
   if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false)
@@ -26,7 +26,7 @@ if (hero || document.querySelector('.learn')) {
   motion.hidden = false
   function setPaused(paused) {
     root.classList.toggle('paused', paused)
-    motion.setAttribute('aria-label', paused ? 'Resume animations' : 'Pause animations')
+    motion.setAttribute('aria-label', root.lang==='fa' ? (paused ? 'ادامهٔ حرکت' : 'توقف حرکت') : paused ? 'Resume animations' : 'Pause animations')
     motion.querySelector('path').setAttribute('d', paused ? 'M7 4v16l12-8z' : 'M8 5v14m8-14v14')
   }
   try { setPaused(sessionStorage.getItem('paused') === 'true') } catch {}

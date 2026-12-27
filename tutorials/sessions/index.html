@@ -3,44 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recover an expired session | GDrive Downloader Tutorials</title>
+<title>Recover an expired session · GDrive Downloader</title>
 <meta name="description" content="Distinguish a disconnected bot, an expired Telegram session and a Google sign-in problem.">
 <meta property="og:site_name" content="GDrive Downloader">
 <meta property="og:image:alt" content="GDrive Downloader transfers files from Telegram to a personal Google Drive.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Recover an expired session | GDrive Downloader Tutorials">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recover an expired session · GDrive Downloader">
 <meta property="og:description" content="Distinguish a disconnected bot, an expired Telegram session and a Google sign-in problem.">
 <meta property="og:image" content="https://teltodrive.cv/assets/images/social.jpg">
 <meta property="og:url" content="https://teltodrive.cv/tutorials/sessions/">
 <meta name="theme-color" content="#050817">
 <link rel="canonical" href="https://teltodrive.cv/tutorials/sessions/">
-<link rel="icon" href="../../assets/images/logo.svg">
-<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/inter.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css">
-<script defer src="../../assets/js/main.js"></script>
-<link rel="stylesheet" href="../../assets/css/tutorials.css">
-<script defer src="../../assets/js/tutorials.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://teltodrive.cv/tutorials/sessions/", "headline": "Recover an expired session", "description": "Distinguish a disconnected bot, an expired Telegram session and a Google sign-in problem.", "inLanguage": "en", "articleSection": "Troubleshooting"}</script>
-</head>
+<link rel="icon" href="/assets/images/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script defer src="/assets/js/main.js"></script>
+<link rel="alternate" hreflang="en" href="https://teltodrive.cv/tutorials/sessions/"><link rel="alternate" hreflang="fa" href="https://teltodrive.cv/fa/tutorials/sessions/"><link rel="stylesheet" href="/assets/css/tutorials.css"><script defer src="/assets/js/tutorials.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Recover an expired session", "url": "https://teltodrive.cv/tutorials/sessions/", "inLanguage": "en"}</script><link rel="stylesheet" href="/assets/css/lab.css"><script defer src="/assets/js/lab.js"></script><script type="application/json" id="routes">{"/": "Telegram to Google Drive", "/tutorials/": "Learn GDrive Downloader", "/tutorials/oauth/": "Fix Google OAuth errors", "/tutorials/restore/": "Restore Drive files to Telegram", "/tutorials/setup/": "Set up a private bot", "/tutorials/failures/": "Diagnose a failed transfer", "/tutorials/mega/": "MEGA legacy bridge", "/tutorials/links/": "Transfer a direct HTTPS link", "/tutorials/r2/": "Create a temporary R2 link", "/tutorials/onedrive/": "Send files to OneDrive", "/tutorials/drive-404/": "Resolve a Google Drive 404", "/tutorials/progress/": "Read progress, speed and ETA", "/tutorials/send/": "Send a file to Google Drive", "/tutorials/intro/": "Your first transfer", "/tutorials/sessions/": "Recover an expired session", "/tutorials/duplicates/": "Handle duplicate file warnings", "/tutorials/google/": "Connect Google Drive", "/tutorials/accounts/": "Manage multiple Drive accounts", "/tutorials/telegram/": "Connect Telegram", "/tutorials/upload-am/": "Use Upload.am", "/tutorials/queue/": "Manage concurrent transfers", "/tutorials/permissions/": "Understand Drive permissions", "/tutorials/storage/": "Check provider storage", "/privacy-policy/": "Privacy Policy", "/terms/": "Terms of Service", "/demo/": "Interactive demo", "/architecture/": "Transfer map", "/integrations/": "Storage integrations", "/calculator/": "Transfer calculator", "/troubleshooting/": "Troubleshooting assistant", "/changelog/": "What\u2019s new", "/data-flow/": "Privacy & data flow"}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="../../"><img src="../../assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a>
 <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
-<nav id="nav" aria-label="Main"><a href="../../">Home</a><a href="../../#features">Features</a><a href="../../#architecture">Architecture</a><a href="../../tutorials/" aria-current="true">Tutorials</a><a href="../../privacy-policy/">Privacy Policy</a></nav>
+<nav id="nav"><a href="/">Home</a><a href="/#features">Features</a><details><summary>Product</summary><div><a href="/demo/">Interactive demo</a><a href="/architecture/">Transfer map</a><a href="/integrations/">Storage integrations</a></div></details><a href="/tutorials/">Tutorials</a><details><summary>Resources</summary><div><a href="/calculator/">Transfer calculator</a><a href="/troubleshooting/">Troubleshooting assistant</a><a href="/changelog/">What’s new</a><a href="/data-flow/">Privacy & data flow</a></div></details><a href="/privacy-policy/">Privacy</a></nav><button class="quick" aria-label="Search">⌕</button><a class="lang" href="/fa/tutorials/sessions/">فا</a>
 <button class="motion" hidden aria-label="Pause animations"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
 </div></header>
-<main class="learn" id="main"><div class="wrap"><div class="crumb"><a href="../../">Home</a> / <a href="../">Tutorials</a> / <a href="../#troubleshooting">Troubleshooting</a></div><div class="reading">
+<main class="learn" id="main"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/tutorials/">Tutorials</a> / <a href="/tutorials/#troubleshooting">Troubleshooting</a></div><div class="reading">
  <article><div class="label">Guide 19 / 21 · Troubleshooting</div><h1>Recover an expired session</h1><p class="deck">Distinguish a disconnected bot, an expired Telegram session and a Google sign-in problem.</p>
  <section class="needs"><h2>Before you start</h2><p>Access to the original accounts and, for Telegram repair, the private setup wizard.</p></section>
  <figure><figcaption>Workflow</figcaption><div><span>Account status</span><i aria-hidden="true">→</i><span>Reconnect</span><i aria-hidden="true">→</i><span>Resume</span></div></figure>
  <h2>Step by step</h2><ol><li><h3>Check each service</h3><p>Send /account. If the bot cannot respond, verify the private chat and have the operator check the bot token and webhook from setup.</p><div class="snippet"><code>/account</code><button hidden type="button" aria-live="polite">Copy</button></div></li><li><h3>Repair the affected login</h3><p>For Google reconnect the same account. For an unauthorized MTProto session, open repair for the existing Worker and complete the requested Telegram login checks.</p></li><li><h3>Resume carefully</h3><p>Verify the connection, reopen the queue and resume eligible paused jobs. Test a small file if the original job cannot resume.</p></li></ol>
  <section class="note"><h2>Keep in mind</h2><p>Do not replace an existing deployment or reset its encryption keys to fix an expired login.</p></section>
  <h2>Common mistakes and fixes</h2><p>A successful Google login cannot repair Telegram file retrieval. If Telegram requests a wait, let it expire before trying again.</p>
- <h2>Related tutorials</h2><div class="related"><a href="../telegram/">Connect Telegram</a><a href="../oauth/">Fix Google OAuth errors</a></div>
- <div class="pager"><a href="../drive-404/"><small>← Previous</small>Resolve a Google Drive 404</a><a href="../failures/"><small>Next →</small>Diagnose a failed transfer</a></div></article><aside><a class="all" href="../">← Browse and search</a><strong>Troubleshooting</strong><a href="../oauth/">Fix Google OAuth errors</a><a href="../drive-404/">Resolve a Google Drive 404</a><a aria-current="page" href="../sessions/">Recover an expired session</a><a href="../failures/">Diagnose a failed transfer</a><a href="../duplicates/">Handle duplicate file warnings</a><strong>More categories</strong><a href="../#getting-started">Getting Started</a><a href="../#google-drive-setup">Google Drive Setup</a><a href="../#file-transfers">File Transfers</a><a href="../#storage-providers">Storage Providers</a></aside></div></div></main>
-<footer><div class="wrap"><div class="bottom"><a class="brand" href="../../"><img src="../../assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a><div><a href="../../tutorials/">Tutorials</a><a href="../../privacy-policy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></div></div>
+ <h2>Related tutorials</h2><div class="related"><a href="/tutorials/telegram/">Connect Telegram</a><a href="/tutorials/oauth/">Fix Google OAuth errors</a></div>
+ <div class="pager"><a href="/tutorials/drive-404/"><small>← Previous</small>Resolve a Google Drive 404</a><a href="/tutorials/failures/"><small>Next →</small>Diagnose a failed transfer</a></div></article><aside><a class="all" href="/tutorials/">← Browse and search</a><strong>Troubleshooting</strong><a href="/tutorials/oauth/">Fix Google OAuth errors</a><a href="/tutorials/drive-404/">Resolve a Google Drive 404</a><a aria-current="page" href="/tutorials/sessions/">Recover an expired session</a><a href="/tutorials/failures/">Diagnose a failed transfer</a><a href="/tutorials/duplicates/">Handle duplicate file warnings</a><strong>More categories</strong><a href="/tutorials/#getting-started">Getting Started</a><a href="/tutorials/#google-drive-setup">Google Drive Setup</a><a href="/tutorials/#file-transfers">File Transfers</a><a href="/tutorials/#storage-providers">Storage Providers</a></aside></div></div></main>
+<footer><div class="wrap"><div class="bottom"><a class="brand" href="/"><img src="/assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a><div><a href="/tutorials/">Tutorials</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></div></div>
 <p>Personal file transfers from Telegram to Google Drive.</p>
 <div class="bottom small"><span>© 2026 GDrive Downloader. All rights reserved.</span><span>Contact · <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a></span></div></div></footer>
 </body></html>
