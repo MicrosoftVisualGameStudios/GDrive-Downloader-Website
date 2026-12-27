@@ -8,16 +8,16 @@ Static public website and documentation for [GDrive Downloader](https://teltodri
 
 ## Project boundary
 
-The documented development version is **1.2.0-rc.1** with up to **three simultaneous transfers**. Telegram MTProto retrieves files. Cloudflare Workers run the serverless application logic, Durable Objects coordinate tasks and concurrency, and D1 stores structured account information, settings and transfer records. Google OAuth 2.0 authorizes Google Drive API uploads. There is no dedicated VPS. KV is outside the current core architecture. R2 is not deployed for temporary file storage. This does not establish how buffering works.
+The public guides reflect the v1.5.4 application source. Deployment, quotas and enabled providers vary. The main route uses Telegram MTProto, Cloudflare Workers, Durable Objects, D1 and the Google Drive API. Optional routes require separate setup. Edit static tutorials in tutorials/<slug>/index.html and update the landing cards, article links and sitemap together. Search uses the card text and keywords.
 
 GitHub Pages hosts only the informational site. Keep it in a separate website repository. Leave the existing Workers deployment, routes, credentials, bindings, databases and OAuth redirect URIs unchanged.
 
 ## Local preview
 
-Run `python3 -m http.server 3000` in this directory or use any static HTTP server. Visit http://localhost:3000/ and open /privacy-policy/, /terms/ and /404.html directly. Python has its own missing-page response. Test an actual missing path on GitHub Pages.
+Run `python3 -m http.server 3000` in this directory or use any static HTTP server. Visit http://localhost:3000/ and open /tutorials/, /tutorials/google/, /privacy-policy/, /terms/ and /404.html directly. Python has its own missing-page response. Test an actual missing path on GitHub Pages.
 
-- HTML files are directly editable. Keep the shared navigation and footer consistent on all four pages.
-- Shared styles and interactions live in assets/css/style.css and assets/js/main.js.
+- HTML files are directly editable. Keep the shared navigation and footer consistent on every page.
+- Shared styles and interactions live in assets/css/style.css and assets/js/main.js. Tutorial pages also load tutorials.css and tutorials.js from those directories. Search terms are stored on each landing card.
 - Assets include local SVGs, the Open Graph image in assets/images/social.jpg and Inter with its license in assets/fonts/LICENSE.txt. Update the social image when changing the hero.
 - The project uses directory URLs. Opening files directly via file URLs will not reproduce deployment behavior.
 
@@ -80,7 +80,7 @@ curl -I https://teltodrive.cv/terms/
 curl -I https://teltodrive.cv/missing/nested/page/
 ```
 
-Both alternate host or protocol requests should end at the HTTPS apex. The three public pages should return 200. The missing path should return 404 with the styled error page. The custom 404 uses paths from the domain root for arbitrary nested URLs.
+Both alternate host or protocol requests should end at the HTTPS apex. All public pages should return 200. The missing path should return 404 with the styled error page. The custom 404 uses paths from the domain root for arbitrary nested URLs.
 
 ## Release checklist
 

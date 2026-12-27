@@ -20,24 +20,33 @@ document.addEventListener('focusin', event => {
   if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false)
 })
 const hero = document.querySelector('.hero')
-if (hero) {
+if (hero || document.querySelector('.learn')) {
   const root = document.documentElement
   const motion = document.querySelector('.motion')
   motion.hidden = false
-  motion.onclick = () => {
-    const paused = root.classList.toggle('paused')
+  function setPaused(paused) {
+    root.classList.toggle('paused', paused)
     motion.setAttribute('aria-label', paused ? 'Resume animations' : 'Pause animations')
     motion.querySelector('path').setAttribute('d', paused ? 'M7 4v16l12-8z' : 'M8 5v14m8-14v14')
   }
-  const stars = document.querySelector('.stars')
-  const count = innerWidth < 600 ? 22 : 76
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement('i')
-    dot.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${1+Math.random()*2}px;--delay:-${Math.random()*10}s`
-    stars.append(dot)
+  try { setPaused(sessionStorage.getItem('paused') === 'true') } catch {}
+  motion.onclick = () => {
+    setPaused(!root.classList.contains('paused'))
+    try { sessionStorage.setItem('paused', root.classList.contains('paused')) } catch {}
+  }
+  if (hero) {
+    const stars = document.querySelector('.stars')
+    const count = innerWidth < 600 ? 22 : 76
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('i')
+      dot.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${1+Math.random()*2}px;--delay:-${Math.random()*10}s`
+      stars.append(dot)
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => root.classList.toggle('away', !entry.isIntersecting)).observe(hero)
+    }
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => root.classList.toggle('away', !entry.isIntersecting)).observe(hero)
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue

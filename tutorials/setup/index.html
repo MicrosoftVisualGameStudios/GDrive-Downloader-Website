@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up a private bot | GDrive Downloader Tutorials</title>
+<meta name="description" content="Install the application with the local Setup Wizard. Skip this guide if your bot is already running.">
+<meta property="og:site_name" content="GDrive Downloader">
+<meta property="og:image:alt" content="GDrive Downloader transfers files from Telegram to a personal Google Drive.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Set up a private bot | GDrive Downloader Tutorials">
+<meta property="og:description" content="Install the application with the local Setup Wizard. Skip this guide if your bot is already running.">
+<meta property="og:image" content="https://teltodrive.cv/assets/images/social.jpg">
+<meta property="og:url" content="https://teltodrive.cv/tutorials/setup/">
+<meta name="theme-color" content="#050817">
+<link rel="canonical" href="https://teltodrive.cv/tutorials/setup/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/inter.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script defer src="../../assets/js/main.js"></script>
+<link rel="stylesheet" href="../../assets/css/tutorials.css">
+<script defer src="../../assets/js/tutorials.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://teltodrive.cv/tutorials/setup/", "headline": "Set up a private bot", "description": "Install the application with the local Setup Wizard. Skip this guide if your bot is already running.", "inLanguage": "en", "articleSection": "Getting Started"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="../../"><img src="../../assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+<nav id="nav" aria-label="Main"><a href="../../">Home</a><a href="../../#features">Features</a><a href="../../#architecture">Architecture</a><a href="../../tutorials/" aria-current="true">Tutorials</a><a href="../../privacy-policy/">Privacy Policy</a></nav>
+<button class="motion" hidden aria-label="Pause animations"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+</div></header>
+<main class="learn" id="main"><div class="wrap"><div class="crumb"><a href="../../">Home</a> / <a href="../">Tutorials</a> / <a href="../#getting-started">Getting Started</a></div><div class="reading">
+ <article><div class="label">Guide 02 / 21 · Getting Started</div><h1>Set up a private bot</h1><p class="deck">Install the application with the local Setup Wizard. Skip this guide if your bot is already running.</p>
+ <section class="needs"><h2>Before you start</h2><p>The application package with its dependencies installed, Cloudflare access, a Telegram bot token and API credentials, and a Google web OAuth client with Drive API enabled.</p></section>
+ <figure><figcaption>Workflow</figcaption><div><span>Local wizard</span><i aria-hidden="true">→</i><span>Cloudflare</span><i aria-hidden="true">→</i><span>Service checks</span></div></figure>
+ <h2>Step by step</h2><ol><li><h3>Launch the wizard</h3><p>In the application directory run the command below. Open the local address it prints and connect your Cloudflare account.</p><div class="snippet"><code>npm run wizard</code><button hidden type="button" aria-live="polite">Copy</button></div></li><li><h3>Plan the installation</h3><p>Choose a new installation, review Worker and D1 names and decide whether to enable temporary R2 storage. For an existing installation use the upgrade or repair path.</p></li><li><h3>Match the credentials</h3><p>Register the displayed redirect URI on the Google web client. Enter the client and Telegram details in the wizard, verify your user ID and run preflight checks.</p></li><li><h3>Finish service checks</h3><p>Save the recovery information privately before leaving setup. Complete Telegram sign-in, connect Google Drive and verify the webhook. Test a small file.</p></li></ol>
+ <section class="note"><h2>Keep in mind</h2><p>Run setup locally. Never put tokens, recovery keys or OAuth files in the public website repository.</p></section>
+ <h2>Common mistakes and fixes</h2><p>If a resource name is taken, stop and identify its owner. For a new installation choose an unused name and repeat the checks.</p>
+ <h2>Related tutorials</h2><div class="related"><a href="../telegram/">Connect Telegram</a><a href="../google/">Connect Google Drive</a></div>
+ <div class="pager"><a href="../intro/"><small>← Previous</small>Your first transfer</a><a href="../telegram/"><small>Next →</small>Connect Telegram</a></div></article><aside><a class="all" href="../">← Browse and search</a><strong>Getting Started</strong><a href="../intro/">Your first transfer</a><a aria-current="page" href="../setup/">Set up a private bot</a><a href="../telegram/">Connect Telegram</a><strong>More categories</strong><a href="../#google-drive-setup">Google Drive Setup</a><a href="../#file-transfers">File Transfers</a><a href="../#storage-providers">Storage Providers</a><a href="../#troubleshooting">Troubleshooting</a></aside></div></div></main>
+<footer><div class="wrap"><div class="bottom"><a class="brand" href="../../"><img src="../../assets/images/logo.svg" width="37" height="37" alt="">GDrive Downloader</a><div><a href="../../tutorials/">Tutorials</a><a href="../../privacy-policy/">Privacy Policy</a><a href="../../terms/">Terms of Service</a></div></div>
+<p>Personal file transfers from Telegram to Google Drive.</p>
+<div class="bottom small"><span>© 2026 GDrive Downloader. All rights reserved.</span><span>Contact · <a href="mailto:masterhunterknight@gmail.com">masterhunterknight@gmail.com</a></span></div></div></footer>
+</body></html>

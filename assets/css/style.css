@@ -290,3 +290,14 @@ h1{font-size:min(6vw,9.6vh);margin:18px 0}
 .legal .contents a{padding:7px 8px}
 }
 @media(max-width:480px){.legal .contents{grid-template-columns:minmax(0,1fr)}}
+
+/* Shared navigation and linked feature cards */
+.bottom div{flex-wrap:wrap;gap:10px 22px}
+.bottom{overflow-wrap:anywhere}
+.feature:after{content:"";position:absolute;top:32px;right:29px;width:9px;height:9px;border:solid var(--blue);border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(max-width:940px){#nav{max-height:calc(100dvh - 69px);overflow-y:auto}}
+@media(max-width:400px){
+ .bar .brand{font-size:clamp(15px,4.7vw,18px);gap:5px}
+ .bar .brand img{width:26px}
+ .menu.ready{margin-left:6px}
+}
