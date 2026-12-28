@@ -263,3 +263,10 @@ body .block .card .icon{color:#75d7ff}
 body .block .card:nth-child(3n+2) .icon{color:#ac9bff}
 body .block .card:nth-child(3n) .icon{color:#68e5cf}
 body :is(.lab,.dock,.cards) :focus-visible{outline:3px solid #74e6ff;outline-offset:3px}
+.lab[data-tool=demo] .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats .receive{color:#83caff}
+@media(max-width:760px){
+ .lab[data-tool=demo] .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;font-size:12px}
+ .stats div:nth-child(3){border:none}
+ .stats div{display:flex;flex-direction:column;justify-content:space-between}
+}

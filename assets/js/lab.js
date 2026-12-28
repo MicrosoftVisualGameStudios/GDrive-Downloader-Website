@@ -16,7 +16,7 @@ for(const box of all('.lab')){
   const accounts=[t('Personal','شخصی'),t('Work','کاری')]
   const networks=[t('Mixed','متغیر'),t('Limited','محدود'),t('Fast','سریع')]
   const seconds=n=>Math.ceil(n).toLocaleString(fa?'fa':'en')+t(' s',' ثانیه')
-  const rate=v=>'<bdi dir="ltr">'+v.toFixed(1)+' MB/s</bdi>'
+  const rate=v=>'<bdi dir="ltr">'+v.toFixed(2)+' MB/s</bdi>'
   const summary=[]
   let chosen=0,target=Math.max(0,providers.indexOf(new URLSearchParams(location.search).get('to'))),user=0,network=0
   const head='<div class="sim-head"><img width="32" src="/assets/images/logo.svg" alt=""><span>'+t('Local simulation · No data sent','شبیه‌سازی محلی · هیچ داده‌ای ارسال نمی‌شود')+'</span><small>DEMO</small></div>'
@@ -52,7 +52,7 @@ for(const box of all('.lab')){
    const metric=(label,id)=>'<div>'+label+'<strong class="'+id+'"></strong></div>'
    set(head+'<div class="sim-row">'+line+'<strong role="status"></strong></div>'+path+
     '<svg class="plot" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#59edda" stop-opacity=".35"/><stop offset="1" stop-color="#59edda" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#wash)"/><polyline fill="none" stroke="#59edda" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'+
-    '<div class="stats">'+metric(t('Upload','ارسال'),'now')+metric(t('Average','میانگین'),'avg')+metric(t('Peak','اوج'),'peak')+'</div>'+
+    '<div class="stats">'+metric(t('Telegram · Receive','دریافت تلگرام'),'receive')+metric(dest.split(' · ')[0]+t(' · Active upload',' · ارسال فعال'),'now')+metric(t('Average','میانگین'),'avg')+metric(t('Peak','اوج'),'peak')+'</div>'+
     [t('Received','دریافت'),t('Uploaded','ارسال')].map(label=>'<div class="sim-row">'+label+'<bdi dir="ltr"></bdi></div><progress aria-label="'+label+'" max="'+size+'"></progress>').join('')+
     '<div class="sim-row times"></div><div class="sim-controls">'+action(t('Pause','توقف موقت'))+'<button class="button cancel">'+t('Cancel','لغو')+'</button></div>'+history())
    const bars=box.querySelectorAll('progress'),numbers=box.querySelectorAll('.stats ~ .sim-row bdi')
@@ -60,14 +60,15 @@ for(const box of all('.lab')){
    pause.focus({preventScroll:true})
    const random=(lo,hi)=>lo+Math.random()*(hi-lo)
    const base=[random(11,29),random(4,8),random(32,52)][network]
-   const source=base*random(.76,1.48),sink=base*[1,.94,1.16,.84][target]*random(.85,1.15)
+   const source=base*random(.76,1.48)*[1,.94,1.16,.84][target]
    let received=0,sent=0,elapsed=0,peak=0,speed=0,paused=false
-   let incoming=0,outgoing=0,next=0,down=0,up=0
+   let incoming=0,next=0,down=0,ratio=1.015
    const points=[0]
    function draw(){
     const pct=Math.floor(sent/size*100)
     status.textContent=paused?t('Paused','متوقف'):sent===size?t('Complete','تکمیل شد'):pct+'%'
-    get('.now').innerHTML=rate(paused?0:speed)
+    get('.receive').innerHTML=rate(paused||received===size?0:incoming)
+    get('.now').innerHTML=rate(paused||sent===size?0:speed)
     get('.avg').innerHTML=rate(elapsed?sent/elapsed:0)
     get('.peak').innerHTML=rate(peak)
     bars.forEach((bar,i)=>{
@@ -93,15 +94,16 @@ for(const box of all('.lab')){
      if(elapsed>=next){
       next=elapsed+random(.8,3.2)
       down=source*random(.7,1.25)
-      up=sink*random(.76,1.23)*(Math.random()<.09?.48:1)
+      ratio=target===0?random(1.013,1.017):random(.986,1.014)
      }
      const blend=1-Math.exp(-dt/.65)
      incoming+=(down-incoming)*blend
-     outgoing+=(up-outgoing)*blend
-     received=Math.min(size,received+incoming*dt)
-     const amount=elapsed<.4?0:Math.min(received-sent,outgoing*dt)
-     speed=amount/dt
-     sent=Math.min(size,sent+amount)
+     // A faster destination waits between chunks. Show its active rate,
+     // while average throughput includes the time waiting for Telegram.
+     speed=incoming*ratio
+     received=Math.min(size,sent+size*.015,received+incoming*dt)
+     const buffer=Math.min(incoming*.12,(size-received)*.014)
+     sent=Math.min(received,Math.max(sent,Math.min(received-buffer,sent+speed*dt)))
      peak=Math.max(peak,speed)
      elapsed+=dt
     }
@@ -117,6 +119,7 @@ for(const box of all('.lab')){
      summary.length=Math.min(5,summary.length)
     }
     status.textContent=ok?t('Complete','تکمیل شد'):t('Cancelled','لغو شد')
+    get('.receive').innerHTML=rate(0)
     get('.now').innerHTML=rate(0)
     if(!ok)get('.times span:last-child').remove()
     get('.runs')?.remove()
