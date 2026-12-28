@@ -4,49 +4,138 @@ const read=k=>{try{return localStorage.getItem(k)}catch{}},save=(k,v)=>{try{loca
 if(location.pathname==='/'&&read('locale')==='fa'&&!location.hash)location.replace('/fa/')
 q('.lang').onclick=()=>save('locale',fa?'en':'fa')
 const routes=JSON.parse(q('#routes').textContent)
-const dialog=document.createElement('dialog')
-dialog.innerHTML='<button>×</button><input type="search" placeholder="'+t('Search pages…','جست‌وجوی صفحات…')+'"><div></div>'
-document.body.append(dialog)
-const input=q('input',dialog)
-input.oninput=()=>{
- const items=Object.entries(routes).filter(([k,v])=>(v+' '+k).toLowerCase().includes(input.value.trim().toLowerCase()))
- q('div',dialog).innerHTML=items.map(([k,v])=>'<a href="'+k+'">'+v+'</a>').join('')||t('No results','نتیجه‌ای پیدا نشد')
-}
-q('button',dialog).onclick=()=>dialog.close()
-q('.quick').onclick=()=>{dialog.showModal();input.oninput();input.focus()}
-document.addEventListener('keydown',e=>{
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q('.quick').click()}
- if(e.key==='Enter'&&e.target===input)q('a',dialog)?.click()
- if(e.key==='Escape')all('nav details').forEach(d=>d.open=false)
-})
-document.addEventListener('click',e=>all('nav details').forEach(d=>{if(!d.contains(e.target))d.open=false}))
-if(q('#findFa'))q('#findFa').oninput=e=>all('.studio .card').forEach(a=>a.hidden=!(a.textContent+a.pathname).includes(e.target.value.trim()))
-const guide=k=>'<a class="guide" href="'+root+'tutorials/'+k+'/">'+routes[root+'tutorials/'+k+'/']+' ↗</a>'
+const guide=k=>'<a class="guide" href="'+root+'tutorials/'+k+'/">'+routes[root+'tutorials/'+k+'/']+' →</a>'
 const providers=['Google Drive','OneDrive','Cloudflare R2','Upload.am']
 const select=(name,list)=>'<label>'+name+'<select>'+list.map(v=>'<option>'+v+'</option>').join('')+'</select></label>'
 const action=s=>'<button class="button primary">'+s+'</button>'
 for(const box of all('.lab')){
  const set=s=>box.innerHTML=s,get=s=>q(s,box),tool=box.dataset.tool
  if(tool==='demo'){
- const files=['Aurora.mp4 · 96 MB','Atlas.zip · 48 MB'],accounts=[t('Personal','شخصی'),t('Work','کاری')]
- const start=()=>{
- set('<div class="bot"><img width="38" src="/assets/images/logo.svg" alt=""> GDrive Downloader <small>DEMO</small></div><p>'+t('Simulated transfer. No file leaves this browser.','شبیه‌سازی محلی است. فایلی ارسال نمی‌شود.')+'</p>'+select(t('Sample file','فایل نمونه'),files)+select(t('Destination','مقصد'),providers)+select(t('Drive account','حساب گوگل'),accounts)+action(t('Send sample','ارسال نمونه')))
- const [file,to,account]=box.querySelectorAll('select')
- to.onchange=()=>account.parentNode.hidden=!!to.selectedIndex
- get('button').onclick=()=>{
- const name=file.value,dest=to.value+(to.selectedIndex?'':' · '+account.value),size=file.selectedIndex?48:96
- set('<div class="bot">DEMO · '+name+'</div><p>Telegram → '+dest+'</p><output></output>'+action(t('Cancel transfer','لغو انتقال')))
- let tick=0,done=0,peak=0
- const finish=ok=>{clearInterval(timer);set('<div class="bot">DEMO · '+(ok?t('Transfer complete','انتقال کامل شد'):t('Cancelled','لغو شد'))+'</div><p>'+name+' → '+dest+'</p>'+action(t('Try again','تکرار')));get('button').onclick=start}
- const timer=setInterval(()=>{
- tick++;const speed=8+Math.sin(tick)*2;peak=Math.max(peak,speed);done=Math.min(size,done+speed/4)
- const pct=Math.floor(done/size*100)
- get('output').innerHTML=t('Overall','پیشرفت کل')+' · '+pct+'%<progress max="100" value="'+pct+'"></progress><p>Telegram · '+Math.min(100,pct+9)+'%<br>'+dest+' · '+pct+'%</p>'+t('Speed / Average / Peak','سرعت / میانگین / اوج')+'<br><bdi>'+[speed,done*4/tick,peak].map(v=>v.toFixed(1)).join(' / ')+' MB/s</bdi><p>'+t('Remaining','باقی‌مانده')+' · '+Math.ceil((size-done)/speed)+' s</p>'
- if(done===size)finish(true)
- },250)
- get('button').onclick=()=>finish(false)
- }
- };start()
+  const samples=[['Aurora.mp4',100],['Pulse.flac',250],['Atlas.zip',500],['Studio.psd',750],['Orbit.mov',1000],['Summit.tar',1250],['Nebula.mkv',1500],['Archive.iso',2000]]
+  const volume=n=>n<1000?n+' MB':n/1000+' GB'
+  const accounts=[t('Personal','شخصی'),t('Work','کاری')]
+  const networks=[t('Mixed','متغیر'),t('Limited','محدود'),t('Fast','سریع')]
+  const seconds=n=>Math.ceil(n).toLocaleString(fa?'fa':'en')+t(' s',' ثانیه')
+  const rate=v=>'<bdi dir="ltr">'+v.toFixed(1)+' MB/s</bdi>'
+  const summary=[]
+  let chosen=0,target=Math.max(0,providers.indexOf(new URLSearchParams(location.search).get('to'))),user=0,network=0
+  const head='<div class="sim-head"><img width="32" src="/assets/images/logo.svg" alt=""><span>'+t('Local simulation · No data sent','شبیه‌سازی محلی · هیچ داده‌ای ارسال نمی‌شود')+'</span><small>DEMO</small></div>'
+  const history=()=>summary.length?'<details class="runs"><summary>'+t('Recent results · average speed','نتایج اخیر · میانگین سرعت')+' ('+summary.length+')</summary>'+summary.join('')+'</details>':''
+  const start=()=>{
+   set(head+'<div class="setup"><div><strong>'+t('Choose a sample','انتخاب فایل نمونه')+'</strong><div class="samples">'+samples.map(([name,size],i)=>
+    '<button dir="ltr" aria-pressed="'+(chosen===i)+'"><small>'+name+'</small><b>'+volume(size)+'</b></button>').join('')+'</div></div><div class="options">'+
+    select(t('Destination','مقصد'),providers)+select(t('Drive account','حساب گوگل'),accounts)+select(t('Connection','شرایط شبکه'),networks)+
+    action(t('Start transfer','شروع انتقال'))+'</div></div>'+history())
+   const [to,account,mode]=box.querySelectorAll('select')
+   to.selectedIndex=target
+   account.selectedIndex=user
+   mode.selectedIndex=network
+   account.parentNode.hidden=!!target
+   to.onchange=()=>account.parentNode.hidden=!!to.selectedIndex
+   const buttons=box.querySelectorAll('.samples button')
+   buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons[chosen].setAttribute('aria-pressed','false')
+    chosen=i
+    btn.setAttribute('aria-pressed','true')
+   })
+   get('.primary').onclick=()=>{
+    target=to.selectedIndex
+    user=account.selectedIndex
+    network=mode.selectedIndex
+    run(to.value+(target?'':' · '+account.value))
+   }
+  }
+  function run(dest){
+   const [name,size]=samples[chosen]
+   const line='<bdi dir="ltr">'+name+' · '+volume(size)+'</bdi>'
+   const path='<div class="sim-path" dir="ltr">Telegram → '+dest+'</div>'
+   const metric=(label,id)=>'<div>'+label+'<strong class="'+id+'"></strong></div>'
+   set(head+'<div class="sim-row">'+line+'<strong role="status"></strong></div>'+path+
+    '<svg class="plot" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#59edda" stop-opacity=".35"/><stop offset="1" stop-color="#59edda" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#wash)"/><polyline fill="none" stroke="#59edda" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'+
+    '<div class="stats">'+metric(t('Upload','ارسال'),'now')+metric(t('Average','میانگین'),'avg')+metric(t('Peak','اوج'),'peak')+'</div>'+
+    [t('Received','دریافت'),t('Uploaded','ارسال')].map(label=>'<div class="sim-row">'+label+'<bdi dir="ltr"></bdi></div><progress aria-label="'+label+'" max="'+size+'"></progress>').join('')+
+    '<div class="sim-row times"></div><div class="sim-controls">'+action(t('Pause','توقف موقت'))+'<button class="button cancel">'+t('Cancel','لغو')+'</button></div>'+history())
+   const bars=box.querySelectorAll('progress'),numbers=box.querySelectorAll('.stats ~ .sim-row bdi')
+   const pause=get('.primary'),status=get('[role=status]')
+   pause.focus({preventScroll:true})
+   const random=(lo,hi)=>lo+Math.random()*(hi-lo)
+   const base=[random(11,29),random(4,8),random(32,52)][network]
+   const source=base*random(.76,1.48),sink=base*[1,.94,1.16,.84][target]*random(.85,1.15)
+   let received=0,sent=0,elapsed=0,peak=0,speed=0,paused=false
+   let incoming=0,outgoing=0,next=0,down=0,up=0
+   const points=[0]
+   function draw(){
+    const pct=Math.floor(sent/size*100)
+    status.textContent=paused?t('Paused','متوقف'):sent===size?t('Complete','تکمیل شد'):pct+'%'
+    get('.now').innerHTML=rate(paused?0:speed)
+    get('.avg').innerHTML=rate(elapsed?sent/elapsed:0)
+    get('.peak').innerHTML=rate(peak)
+    bars.forEach((bar,i)=>{
+     const value=i?sent:received
+     bar.value=value
+     numbers[i].textContent=Math.floor(value)+' / '+size+' MB · '+Math.floor(value/size*100)+'%'
+    })
+    get('.times').innerHTML='<span>'+t('Elapsed','سپری‌شده')+' · '+seconds(elapsed)+'</span><span>'+t('Remaining','باقی‌مانده')+' · '+(sent?seconds((size-sent)/(.6*speed+.4*sent/elapsed)):'—')+'</span>'
+    const coords=points.map((v,i)=>i*10+','+(99-92*v/Math.max(peak,base))).join(' ')
+    get('polyline').setAttribute('points',coords)
+    get('polygon').setAttribute('points','0,100 '+coords+' '+(points.length-1)*10+',100')
+   }
+   // Advance both stages in small steps even when the browser throttles timers.
+   let last=performance.now()
+   function update(){
+    if(paused)return
+    const now=performance.now()
+    let delta=(now-last)/1000
+    last=now
+    while(delta>0&&sent<size){
+     const dt=Math.min(.1,delta)
+     delta-=dt
+     if(elapsed>=next){
+      next=elapsed+random(.8,3.2)
+      down=source*random(.7,1.25)
+      up=sink*random(.76,1.23)*(Math.random()<.09?.48:1)
+     }
+     const blend=1-Math.exp(-dt/.65)
+     incoming+=(down-incoming)*blend
+     outgoing+=(up-outgoing)*blend
+     received=Math.min(size,received+incoming*dt)
+     const amount=elapsed<.4?0:Math.min(received-sent,outgoing*dt)
+     speed=amount/dt
+     sent=Math.min(size,sent+amount)
+     peak=Math.max(peak,speed)
+     elapsed+=dt
+    }
+    points.push(speed)
+    if(points.length>61)points.shift()
+    draw()
+    if(sent===size)finish(true)
+   }
+   function finish(ok){
+    clearInterval(timer)
+    if(ok){
+     summary.unshift('<div class="sim-row">'+line+'<span>'+dest+'</span>'+rate(size/elapsed)+'</div>')
+     summary.length=Math.min(5,summary.length)
+    }
+    status.textContent=ok?t('Complete','تکمیل شد'):t('Cancelled','لغو شد')
+    get('.now').innerHTML=rate(0)
+    if(!ok)get('.times span:last-child').remove()
+    get('.runs')?.remove()
+    get('.sim-controls').innerHTML=action(t('New transfer','انتقال جدید'))+'<a class="button" href="'+root+'calculator/?mb='+size+'&amp;rate='+(elapsed&&sent?(sent/elapsed).toFixed(2):8)+'">'+t('Calculator','ماشین حساب')+'</a>'
+    box.insertAdjacentHTML('beforeend',history())
+    get('.primary').onclick=()=>{start();get('[aria-pressed=true]').focus({preventScroll:true})}
+    get('.primary').focus({preventScroll:true})
+   }
+   draw()
+   const timer=setInterval(update,400)
+   pause.onclick=()=>{
+    paused=!paused
+    last=performance.now()
+    pause.textContent=paused?t('Resume','ادامه'):t('Pause','توقف موقت')
+    draw()
+   }
+   get('.cancel').onclick=()=>finish(false)
+  }
+  start()
  }
  if(tool==='architecture'){
  const options=providers.map(p=>'Telegram → '+p).concat('Google Drive → Telegram')
@@ -61,13 +150,51 @@ for(const box of all('.lab')){
  };get('select').onchange=draw;draw()
  }
  if(tool==='calculator'){
- set('<label>'+t('File size','حجم فایل')+'<input type="number" min="0" step="any" value="4.2"></label>'+select(t('Unit','واحد'),['GB','MB','GiB','MiB'])+'<label>'+t('Speed','سرعت')+' (MB/s)<input type="number" min="0" step="any" value="8"></label><output></output>')
+ const field=(name,value)=>'<label>'+name+'<input type="text" dir="ltr" inputmode="decimal" maxlength="18" autocomplete="off" value="'+value+'"></label>'
+ set('<div class="measure">'+field(t('File size','حجم فایل'),'4.2')+select(t('Size unit','واحد حجم'),['GB','MB','GiB','MiB'])+field(t('Speed','سرعت'),'8')+select(t('Speed unit','واحد سرعت'),['MB/s','MiB/s','Mbps'])+'</div><output aria-live="polite"></output>')
+ const [sizeUnit,rateUnit]=box.querySelectorAll('select')
+ const parseValue=field=>{
+  const text=field.value.trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))
+    .replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/,'.')
+  return /^(?:\d+\.?\d*|\.\d+)$/.test(text)?Number(text):NaN
+ }
+ const fmt=x=>x.toLocaleString(fa?'fa':'en',{maximumSignificantDigits:6})
+ const time=x=>{
+   const r=Math.ceil(x)
+   const parts=[Math.floor(r/3600),Math.floor(r%3600/60),r%60]
+   return parts.map((v,i)=>v?fmt(v)+t(['h','m','s'][i],[' ساعت',' دقیقه',' ثانیه'][i]):'').filter(Boolean).join(t(' ',' و '))
+ }
  box.oninput=()=>{
- const [v,s]=[...box.querySelectorAll('input')].map(i=>+i.value)
- const n=v*[1000,1,1073.741824,1.048576][get('select').selectedIndex]/s
- const time=x=>{let r=Math.ceil(x);return Math.floor(r/3600)+'h '+Math.floor(r%3600/60)+'m '+r%60+'s'}
- get('output').innerHTML=v>0&&s>0&&Number.isSafeInteger(Math.ceil(n*2))?'<h2 dir="ltr">'+time(n)+'</h2>'+t('Estimated at constant speed, excluding setup.','تخمین با سرعت ثابت و بدون زمان آماده‌سازی.')+[.5,1,2].map(f=>'<p dir="ltr">'+(v*f).toFixed(2)+' '+get('select').value+' · '+(s*f).toFixed(2)+' MB/s</p><div>'+t('At original size','با حجم اصلی')+' · '+time(n/f)+'<progress max="2" value="'+1/f+'"></progress>'+t('At original speed','با سرعت اصلی')+' · '+time(n*f)+'<progress max="2" value="'+f+'"></progress></div>').join(''):t('Enter positive values within range.','مقدار مثبت و معتبر وارد کنید.')
- };box.oninput()
+   const [size,rate]=Array.from(box.querySelectorAll('input'),parseValue)
+   const bytes=size*[1e9,1e6,2**30,2**20][sizeUnit.selectedIndex]
+   const perSecond=rate*[1e6,2**20,125000][rateUnit.selectedIndex]
+   const seconds=bytes/perSecond
+   const result=get('output')
+   if(!(size>0&&rate>0&&Number.isSafeInteger(Math.ceil(seconds*2)))){
+     result.textContent=t('Enter positive numbers within range.','برای حجم و سرعت، عدد مثبت و معتبر وارد کنید.')
+     return
+   }
+   const unit=rateUnit.value
+   const stat=(v,u)=>'<bdi dir="ltr">'+fmt(v)+' '+u+'</bdi>'
+   const rows=byRate=>[.5,1,2].map(f=>{
+     const scale=byRate?1/f:f
+     return '<div class="scenario">'+(byRate?stat(rate*f,unit):stat(size*f,sizeUnit.value))+'<strong>'+time(seconds*scale)+'</strong><progress max="2" value="'+scale+'"></progress></div>'
+   }).join('')
+   result.innerHTML='<div class="estimate">'+t('Estimated duration','زمان تخمینی')+'<h2>'+time(seconds)+'</h2>'+
+     stat(rate,unit)+' = '+(unit==='Mbps'?stat(perSecond/1e6,'MB/s'):stat(perSecond*8/1e6,'Mbps'))+'</div><p>'+
+     t('Assumes constant speed without setup delays. Mbps measures bits, MB/s measures bytes.','با فرض سرعت ثابت و بدون زمان آماده‌سازی. Mbps مگابیت بر ثانیه و MB/s مگابایت بر ثانیه است.')+
+     '</p><h3>'+t('Same size','حجم ثابت')+' · '+stat(size,sizeUnit.value)+'</h3>'+rows(true)+
+     '<h3>'+t('Same speed','سرعت ثابت')+' · '+stat(rate,unit)+'</h3>'+rows(false)
+ }
+ const query=new URLSearchParams(location.search)
+ const mb=Number(query.get('mb')),mbps=Number(query.get('rate'))
+ if(mb>0&&mb<=2000&&mbps>0&&mbps<1000){
+  const inputs=box.querySelectorAll('input')
+  inputs[0].value=mb
+  inputs[1].value=mbps
+  sizeUnit.value='MB'
+ }
+ box.oninput()
  }
  if(tool==='troubleshooting'){
  const choices=[
@@ -114,7 +241,7 @@ for(const box of all('.lab')){
  }
  if(tool==='data-flow')set('<div class="route" dir="ltr"><b>Telegram</b><i></i><b>Worker</b><i></i><b>Drive</b></div>'+[
  ['Source','مبدأ','The private bot receives your selection. MTProto reads authorized Telegram file parts.','ربات انتخاب شما را می‌گیرد و بخش‌های مجاز فایل با MTProto خوانده می‌شوند.'],
- ['State','وضعیت','D1 stores account bindings, job progress and history. This site saves tutorial progress and language in your browser.','ارتباط حساب، وضعیت کار و تاریخچه در D1 ثبت می‌شوند. زبان و پیشرفت آموزش در مرورگر شما می‌مانند.'],
+ ['State','وضعیت','D1 stores account bindings, job progress and history. This site saves tutorial progress and language and bookmarks in your browser.','ارتباط حساب، وضعیت کار و تاریخچه در D1 ثبت می‌شوند. زبان، نشان‌ها و پیشرفت آموزش در مرورگر شما می‌مانند.'],
  ['Destination','مقصد','Drive receives chunks through resumable uploads. Optional R2 delivery creates a temporary object. Check the link expiry and cleanup policy.','بخش‌ها با آپلود قابل ادامه به درایو می‌رسند. تحویل اختیاری R2 شیء موقت می‌سازد؛ انقضا و سیاست حذف را بررسی کنید.'],
  ['Access','دسترسی','Review OAuth permissions and revoke the app in Google Account security settings. Revocation does not delete uploaded files.','مجوز برنامه را در تنظیمات امنیت گوگل لغو کنید. لغو دسترسی فایل‌های پیشین را حذف نمی‌کند.']
  ].map(([a,b,c,d])=>'<details><summary>'+t(a,b)+'</summary><p>'+t(c,d)+'</p></details>').join('')+guide('permissions')+' · <a href="/privacy-policy/">Privacy Policy (EN)</a>')
@@ -124,7 +251,7 @@ if(location.pathname.includes('/tutorials/')&&q('main ol')){
  bar.className='check';q('main ol').before(bar)
  const refresh=()=>{
  const n=steps.filter(s=>q('input',s).checked).length
- bar.innerHTML=t('Completed','انجام شده')+' '+n+' / '+steps.length+'<progress value="'+n+'" max="'+steps.length+'"></progress>'
+ bar.innerHTML=t('Completed','انجام شده')+' <bdi dir="ltr">'+n.toLocaleString(fa?'fa':'en')+' / '+steps.length.toLocaleString(fa?'fa':'en')+'</bdi><progress value="'+n+'" max="'+steps.length+'"></progress>'
  save(key,steps.map(s=>+q('input',s).checked).join(''))
  }
  steps.forEach((s,i)=>{
@@ -132,12 +259,16 @@ if(location.pathname.includes('/tutorials/')&&q('main ol')){
  q('input',l).checked=read(key)?.[i]==='1';q('input',l).onchange=refresh
  })
  refresh()
- const meter=document.createElement('progress');meter.className='read';document.body.append(meter)
+ const meter=document.createElement('progress');meter.setAttribute('aria-label',t('Reading progress','میزان مطالعه'));meter.className='read';document.body.append(meter)
  const scroll=()=>meter.value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
  addEventListener('scroll',scroll,{passive:true});scroll()
  if(fa)for(const s of steps){
+ const controls=document.createElement('div')
+ controls.className='step-tools'
+ controls.append(q('.tick',s))
+ s.append(controls)
  const cmd=s.textContent.match(/\/[a-z]+/)
- if(cmd&&navigator.clipboard){const b=document.createElement('button');b.textContent='کپی '+cmd[0];b.onclick=async()=>{try{await navigator.clipboard.writeText(cmd[0]);b.textContent='کپی شد'}catch{b.textContent=cmd[0]}};s.append(b)}
+ if(cmd&&navigator.clipboard){const b=document.createElement('button');b.innerHTML='کپی <bdi dir="ltr">'+cmd[0]+'</bdi>';b.onclick=async()=>{try{await navigator.clipboard.writeText(cmd[0]);b.textContent='کپی شد'}catch{b.textContent=cmd[0]}};controls.append(b)}
  }
 }
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.addEventListener('pointermove',e=>{

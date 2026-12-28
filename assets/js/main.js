@@ -3,7 +3,7 @@ const nav = document.querySelector('#nav')
 const expanded = () => menu.getAttribute('aria-expanded') === 'true'
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open)
-  menu.querySelector('path').setAttribute('d', open ? 'M4 4l16 16M4 20 20 4' : 'M2 7h20M2 17h20')
+  menu.querySelector('path').setAttribute('d', open ? 'M4 4l16 16M4 20 20 4' : 'M3 6h18M3 12h18M3 18h18')
 }
 menu.classList.add('ready')
 menu.onclick = () => toggleMenu(!expanded())
